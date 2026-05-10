@@ -20,7 +20,7 @@ if (!AUTH_API_URL || !CORE_API_URL || !PAYMENT_API_URL) {
 
 app.use(
     cors({
-        origin: "http://localhost:5500",
+        origin: "http://localhost:3001",
         credentials: true,
         methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
         allowedHeaders: [
