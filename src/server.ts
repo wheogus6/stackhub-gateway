@@ -10,11 +10,10 @@ const PORT = 3000;
 
 const {
     AUTH_API_URL,
-    CORE_API_URL,
-    PAYMENT_API_URL
+    CORE_API_URL
 } = process.env;
 
-if (!AUTH_API_URL || !CORE_API_URL || !PAYMENT_API_URL) {
+if (!AUTH_API_URL || !CORE_API_URL) {
     throw new Error("API URL environment variables are missing");
 }
 
@@ -61,9 +60,6 @@ app.use("/api/auth", createProxy(AUTH_API_URL));
 
 app.use("/api/core", createProxy(CORE_API_URL));
 
-
-app.use("/api/payment", createProxy(PAYMENT_API_URL));
-
 app.get("/health", (_req, res) => {
     res.json({
         status: "OK",
@@ -76,5 +72,4 @@ app.listen(PORT, () => {
     console.log("=== Proxy Targets ===");
     console.log(`AUTH    -> ${AUTH_API_URL}`);
     console.log(`CORE    -> ${CORE_API_URL}`);
-    console.log(`PAYMENT -> ${PAYMENT_API_URL}`);
 });
